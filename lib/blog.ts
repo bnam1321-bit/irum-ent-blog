@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { ClusterKey, CLUSTERS } from './clinic';
 
 const postsDirectory = path.join(process.cwd(), 'content/posts');
 
@@ -9,17 +10,79 @@ export type FaqItem = {
     answer: string;
 };
 
+export type HeadingItem = {
+    id: string;
+    text: string;
+};
+
 export type Post = {
     slug: string;
     title: string;
     date: string;
     description: string;
     tags: string[];
+    author: string;
     content: string;
-    coverImage?: string;
+    cluster: ClusterKey;
     tldr: string[];
     faqs: FaqItem[];
+    headings: HeadingItem[];
+    readingMinutes: number;
 };
+
+export function inferCluster(tags: string[], title: string): ClusterKey {
+    const tagStr = (tags || []).join(' ');
+    if (tagStr.includes('수면클리닉')) return 'sleep';
+    if (tagStr.includes('어지럼증이명클리닉')) return 'dizziness';
+    if (tagStr.includes('자율신경클리닉')) return 'autonomic';
+    if (tagStr.includes('코부비동수술클리닉')) return 'surgery';
+
+    const joined = `${tagStr} ${title}`.toLowerCase();
+    if (/수면|코골이|양압기|sonata|prisma|불면|기면|몽유|렘수면|하지불안|이갈이|구강호흡|uars/.test(joined)) {
+        return 'sleep';
+    }
+    if (/어지럼|이명|난청|이석증|bppv|메니에르|전정|vng|sbt-390|보청기|균형|편두통/.test(joined)) {
+        return 'dizziness';
+    }
+    if (/자율신경|aft-800|기립성|실신|pots|만성\s*피로|매핵기|브레인\s*포그|갱년기|번아웃|체온|소화불량|과민성/.test(joined)) {
+        return 'autonomic';
+    }
+    if (/비염|축농증|부비동|비중격|물혹|코폴립|코피|후각|비밸브|코막힘|osseouno|shaver|후비루|구취|편도결석|빈코|코\s*성형|상악동/.test(joined)) {
+        return 'surgery';
+    }
+    return 'general';
+}
+
+export function slugifyHeading(text: string): string {
+    return text
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}\s-]/gu, '')
+        .trim()
+        .replace(/\s+/g, '-');
+}
+
+/**
+ * 마크다운 본문에서 H2 목차(Table of Contents) 추출
+ */
+export function extractHeadings(markdown: string): HeadingItem[] {
+    const headings: HeadingItem[] = [];
+    const seen = new Map<string, number>();
+    const lines = markdown.split(/\r?\n/);
+
+    for (const line of lines) {
+        const match = line.trim().match(/^##\s+(.+)$/);
+        if (match) {
+            const text = match[1].replace(/\*\*(.*?)\*\*/g, '$1').trim();
+            if (!text) continue;
+            const baseId = slugifyHeading(text) || `section-${headings.length + 1}`;
+            const count = seen.get(baseId) || 0;
+            seen.set(baseId, count + 1);
+            const id = count === 0 ? baseId : `${baseId}-${count + 1}`;
+            headings.push({ id, text });
+        }
+    }
+    return headings;
+}
 
 /**
  * 마크다운 본문에서 핵심 요약(TL;DR) 글머리표 추출
@@ -52,7 +115,6 @@ export function extractTldr(markdown: string): string[] {
 
 /**
  * 마크다운 본문에서 요약 설명(description) 자동 추출
- * (프론트매터의 description이 title과 동일하거나 비어있을 때 사용)
  */
 export function extractSummary(markdown: string, fallbackTitle: string): string {
     const tldr = extractTldr(markdown);
@@ -114,13 +176,11 @@ export function extractFaqs(markdown: string): FaqItem[] {
     for (const line of lines) {
         const trimmed = line.trim();
 
-        // 진료 안내나 인용구 시작 시 FAQ 종료
         if (trimmed.startsWith('🏥') || trimmed.startsWith('> 💡')) {
             flush();
             break;
         }
 
-        // 질문 패턴 감지: **Q1. 질문...** 또는 ### Q1. 질문...
         const qMatch =
             trimmed.match(/^\*\*Q\d*[\s.:：-]+(.+?)\*\*(.*)$/i) ||
             trimmed.match(/^#{2,4}\s*Q\d*[\s.:：-]+(.+)$/i) ||
@@ -160,20 +220,28 @@ function parsePostFile(slug: string, fileContents: string): Post {
             ? extractSummary(content, title)
             : rawDesc;
 
+    const tags = Array.isArray(data.tags) ? data.tags : [];
+    const cluster = inferCluster(tags, title);
     const tldr = extractTldr(content);
     const faqs = extractFaqs(content);
+    const headings = extractHeadings(content);
+    const charCount = content.replace(/\s+/g, '').length;
+    const readingMinutes = Math.max(2, Math.round(charCount / 550));
 
     return {
-        ...data,
         slug,
         content,
         title,
         date: data.date || new Date().toISOString().split('T')[0],
         description,
-        tags: data.tags || [],
+        tags: tags.length > 0 ? tags : ['남양주이비인후과', '진접이비인후과', '이룸이비인후과의원', CLUSTERS[cluster].tagName],
+        author: data.author || '한동열 대표원장 (이룸이비인후과의원)',
+        cluster,
         tldr,
         faqs,
-    } as Post;
+        headings,
+        readingMinutes,
+    };
 }
 
 export function getAllPosts(): Post[] {
@@ -189,8 +257,11 @@ export function getAllPosts(): Post[] {
         return parsePostFile(slug, fileContents);
     });
 
-    // 날짜순 정렬 (최신순)
     return allPostsData.sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
+export function getPostsByCluster(cluster: ClusterKey): Post[] {
+    return getAllPosts().filter((post) => post.cluster === cluster);
 }
 
 export function getPostBySlug(slug: string): Post | null {
@@ -202,4 +273,33 @@ export function getPostBySlug(slug: string): Post | null {
     } catch (_err) {
         return null;
     }
+}
+
+/**
+ * 같은 클러스터 및 키워드 유사도 기반으로 관련 글 추천 (내부 링크 강화)
+ */
+export function getRelatedPosts(currentPost: Post, limit = 4): Post[] {
+    const all = getAllPosts().filter((p) => p.slug !== currentPost.slug);
+    const titleTokens = new Set(
+        currentPost.title
+            .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+            .split(/\s+/)
+            .filter((t) => t.length >= 2)
+    );
+
+    const scored = all.map((candidate) => {
+        let score = 0;
+        if (candidate.cluster === currentPost.cluster) score += 10;
+        const candTokens = candidate.title
+            .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+            .split(/\s+/)
+            .filter((t) => t.length >= 2);
+        for (const tok of candTokens) {
+            if (titleTokens.has(tok)) score += 3;
+        }
+        return { post: candidate, score };
+    });
+
+    scored.sort((a, b) => b.score - a.score || (a.post.date < b.post.date ? 1 : -1));
+    return scored.slice(0, limit).map((s) => s.post);
 }

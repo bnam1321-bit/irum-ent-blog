@@ -1,7 +1,6 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
+import { CLINIC_DATA, CLUSTERS, PRIMARY_CLUSTER_KEYS } from '@/lib/clinic';
 
 export default function Footer() {
     return (
@@ -13,27 +12,59 @@ export default function Footer() {
                         <Link href="/" className="inline-block mb-6">
                             <Image
                                 src="/logo.png"
-                                alt="이룸이비인후과"
+                                alt="이룸이비인후과의원"
                                 width={220}
                                 height={55}
                                 style={{ objectFit: 'contain', height: 'auto' }}
                             />
                         </Link>
-                        <p className="text-slate-600 mb-2 leading-relaxed">
-                            이비인후과 전문의 · 소아청소년과 전문의 협진
+                        <p className="text-slate-700 font-semibold mb-2 leading-relaxed">
+                            이비인후과 전문의(한동열 대표원장) · 소아청소년과 전문의(서정민 원장) 협진
                         </p>
                         <p className="text-slate-500 mb-6 text-sm leading-relaxed">
                             남양주 진접읍 주민 여러분의 귀·코·목 건강 주치의.<br />
-                            정확한 진단과 세심한 진료로 함께하겠습니다.
+                            대학병원 수준의 정밀 검사 장비와 세심한 진료로 함께하겠습니다.
                         </p>
-                        <div className="space-y-3 text-sm text-slate-600">
+                        <div className="space-y-2.5 text-sm text-slate-600">
                             <div className="flex items-start">
                                 <span className="font-bold w-16 shrink-0 text-slate-700">주소</span>
-                                <span>경기 남양주시 진접읍 해밀예당1로 30 센타플라자 6층</span>
+                                <span>{CLINIC_DATA.address.short}</span>
                             </div>
                             <div className="flex items-start">
                                 <span className="font-bold w-16 shrink-0 text-slate-700">전화</span>
-                                <a href="tel:031-571-5075" className="hover:text-teal-700 transition-colors">031-571-5075</a>
+                                <a href={`tel:${CLINIC_DATA.telephone}`} className="hover:text-teal-700 transition-colors font-medium">
+                                    {CLINIC_DATA.telephone}
+                                </a>
+                            </div>
+                            <div className="flex items-start">
+                                <span className="font-bold w-16 shrink-0 text-slate-700">주차</span>
+                                <span>{CLINIC_DATA.parking.summary}</span>
+                            </div>
+                            <div className="flex items-start">
+                                <span className="font-bold w-16 shrink-0 text-slate-700">휴진</span>
+                                <span className="text-red-600 font-medium">{CLINIC_DATA.holidayPolicy.summary}</span>
+                            </div>
+                        </div>
+
+                        {/* 특화 클리닉 바로가기 (내부 링크 허브) */}
+                        <div className="mt-6 pt-5 border-t border-slate-200">
+                            <p className="text-xs font-bold text-slate-500 mb-2.5">특화 클리닉 건강정보</p>
+                            <div className="flex flex-wrap gap-2">
+                                {PRIMARY_CLUSTER_KEYS.map((key) => (
+                                    <Link
+                                        key={key}
+                                        href={`/blog/category/${key}`}
+                                        className="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600 hover:border-teal-500 hover:text-teal-700 transition-colors"
+                                    >
+                                        {CLUSTERS[key].shortName}
+                                    </Link>
+                                ))}
+                                <Link
+                                    href="/services"
+                                    className="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600 hover:border-teal-500 hover:text-teal-700 transition-colors"
+                                >
+                                    보유장비·의료진
+                                </Link>
                             </div>
                         </div>
                     </div>
@@ -42,42 +73,40 @@ export default function Footer() {
                     <div id="clinic-hours" className="col-span-1 lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
                         <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center">
                             <span className="w-8 h-8 rounded-full bg-teal-50 flex items-center justify-center mr-2 text-teal-700 shadow-inner">🕒</span>
-                            진료시간 안내
+                            진료시간 · 공휴일 안내
                         </h3>
                         <ul className="space-y-3 text-sm">
-                            <li className="flex justify-between items-start border-b border-slate-100 pb-2">
-                                <span className="font-bold text-slate-800 w-20">월·목</span>
-                                <div className="text-right text-slate-600">
-                                    <span className="block font-medium text-slate-900">09:00 - 19:40</span>
-                                    <span className="text-xs text-slate-500">휴게 13:00-14:00 | 접수 19:30 마감</span>
-                                </div>
-                            </li>
-                            <li className="flex justify-between items-start border-b border-slate-100 pb-2">
-                                <span className="font-bold text-slate-800 w-20">화·수·금</span>
-                                <div className="text-right text-slate-600">
-                                    <span className="block font-medium text-slate-900">09:00 - 18:40</span>
-                                    <span className="text-xs text-slate-500">휴게 13:00-14:00 | 접수 18:30 마감</span>
-                                </div>
-                            </li>
-                            <li className="flex justify-between items-start border-b border-slate-100 pb-2">
-                                <span className="font-bold text-teal-700 w-20">토요일</span>
-                                <div className="text-right text-slate-600">
-                                    <span className="block font-medium text-slate-900">09:00 - 14:00</span>
-                                    <span className="text-xs text-slate-500">휴게시간 없음 | 접수 13:50 마감</span>
-                                </div>
-                            </li>
+                            {CLINIC_DATA.hours.map((h) => (
+                                <li key={h.shortLabel} className="flex justify-between items-start border-b border-slate-100 pb-2">
+                                    <span className={`font-bold w-24 ${h.shortLabel === '토요일' ? 'text-teal-700' : 'text-slate-800'}`}>
+                                        {h.shortLabel}
+                                    </span>
+                                    <div className="text-right text-slate-600">
+                                        <span className="block font-medium text-slate-900">{h.time}</span>
+                                        <span className="text-xs text-slate-500">{h.note}</span>
+                                    </div>
+                                </li>
+                            ))}
                             <li className="flex justify-between items-center pt-1">
-                                <span className="font-bold text-red-500 w-20">일요일</span>
+                                <span className="font-bold text-red-500 w-24">일요일·공휴일</span>
                                 <div className="text-right">
-                                    <span className="inline-block px-2 py-1 bg-red-50 text-red-600 rounded text-xs font-bold">정기휴무</span>
+                                    <span className="inline-block px-2.5 py-1 bg-red-50 text-red-600 rounded text-xs font-bold">
+                                        정기휴무 (휴진)
+                                    </span>
                                 </div>
                             </li>
                         </ul>
+
+                        <div className="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
+                            <p className="font-semibold text-slate-700">🅿️ 주차 안내</p>
+                            <p>• {CLINIC_DATA.parking.primary}</p>
+                            <p>• {CLINIC_DATA.parking.overflow}</p>
+                        </div>
                     </div>
                 </div>
 
                 <div className="border-t border-slate-200 pt-8 text-center text-xs text-slate-400">
-                    <p>&copy; {new Date().getFullYear()} 이룸이비인후과. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} {CLINIC_DATA.name}. All rights reserved.</p>
                 </div>
             </div>
         </footer>

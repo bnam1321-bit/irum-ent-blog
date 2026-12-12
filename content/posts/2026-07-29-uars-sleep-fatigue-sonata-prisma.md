@@ -1,12 +1,16 @@
 ---
-title: "상기도 저항 증후군 (UARS): 코골이 없어도 밤새 피곤한 이유, Sonata Wireless 진단 및 Prisma Smart Max 치료"
-date: "2026-07-29"
-description: "상기도 저항 증후군 (UARS): 코골이 없어도 밤새 피곤한 이유, Sonata Wireless 진단 및 Prisma Smart Max 치료"
-tags: ["남양주이비인후과", "진접이비인후과", "이룸이비인후과", "수면클리닉"]
-author: "이룸이비인후과"
-coverImage: "/images/stock/medical.jpg"
+title: '상기도 저항 증후군 (UARS): 코골이 없어도 밤새 피곤한 이유, Sonata Wireless 진단 및 Prisma Smart Max 치료'
+date: '2026-07-29'
+description: >-
+  상기도 저항 증후군(UARS)은 수면 중 호흡 노력 증가로 뇌파 각성을 유발하여 만성 피로를 일으키는 수면호흡장애입니다. 뚜렷한 코골이나
+  무호흡이 없어도 아침 두통, 주간 졸림, 집중력 저하와 같은 증상이 나타날 수 있습니다.
+tags:
+  - 남양주이비인후과
+  - 진접이비인후과
+  - 이룸이비인후과의원
+  - 수면클리닉
+author: 한동열 대표원장 (이룸이비인후과의원)
 ---
-
 # 남양주 상기도 저항 증후군(UARS), 코골이 없이도 만성 피로가 있다면
 
 *   상기도 저항 증후군(UARS)은 수면 중 호흡 노력 증가로 뇌파 각성을 유발하여 만성 피로를 일으키는 수면호흡장애입니다.

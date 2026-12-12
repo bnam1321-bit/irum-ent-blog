@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 export default function FloatingBar() {
     return (
         <div className="floating-bar">
@@ -9,6 +11,7 @@ export default function FloatingBar() {
             </a>
 
             <button
+                type="button"
                 onClick={() => {
                     const hours = document.getElementById('clinic-hours');
                     if (hours) hours.scrollIntoView({ behavior: 'smooth' });
@@ -19,15 +22,10 @@ export default function FloatingBar() {
                 <div className="floating-label">진료시간</div>
             </button>
 
-            <a
-                href="https://map.naver.com/p/search/이룸이비인후과"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="floating-item"
-            >
-                <div className="floating-icon">📍</div>
-                <div className="floating-label">오시는길</div>
-            </a>
+            <Link href="/services#visit-guide" className="floating-item">
+                <div className="floating-icon">🅿️</div>
+                <div className="floating-label">주차·위치</div>
+            </Link>
         </div>
     );
 }
