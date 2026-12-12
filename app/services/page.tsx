@@ -64,7 +64,7 @@ const servicesJsonLd = {
           name: '이룸이비인후과의원은 주차가 가능한가요?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '네, 센타플라자 건물 내 지하 주차장을 이용하실 수 있으며 진료 시 1시간 무료 주차권을 등록해 드립니다. 건물 주차장이 만차일 경우 인근 랜드타워 주차장(진접 우체국 뒷편) 또는 남양주시 공영 노상 주차장을 이용하실 수 있습니다.',
+            text: '네, 1) 센타플라자 건물 내 지하 1~3층 주차장을 이용하실 수 있습니다. 건물 내 주차장이 만차일 경우 2) 센타플라자·진접 롯데시네마·진접 우체국 뒤편 노상 주차장 또는 3) 랜드타워 주차장을 이용하실 수 있습니다.',
           },
         },
         {
@@ -603,27 +603,51 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="p-6 rounded-2xl bg-[#FAFAF8] border border-slate-100">
-                <h3 className="font-bold text-lg mb-3" style={{ color: '#4A3728' }}>🅿️ 주차 안내</h3>
-                <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
-                  <li>
-                    <strong className="text-slate-800">건물 내 주차:</strong> {CLINIC_DATA.parking.primary}
-                  </li>
-                  <li>
-                    <strong className="text-slate-800">만차 시 안내:</strong> {CLINIC_DATA.parking.overflow}
-                  </li>
-                </ul>
+            <div className="grid md:grid-cols-2 gap-8 items-start">
+              {/* 공식 주차장 안내 약도 이미지 */}
+              <div className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+                <Image
+                  src="/images/parking-guide.jpg"
+                  alt="이룸이비인후과 내원 고객 주차장 안내 약도 — 1. 센타플라자 건물 내 지하 1~3층 주차장, 2. 노상 주차장(진접 롯데시네마·진접 우체국 뒤편), 3. 랜드타워 주차장"
+                  width={720}
+                  height={960}
+                  className="w-full h-auto object-contain"
+                />
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#FAFAF8] border border-slate-100">
-                <h3 className="font-bold text-lg mb-3" style={{ color: '#4A3728' }}>📅 공휴일 · 휴진 안내</h3>
-                <p className="text-sm font-bold text-red-600 mb-2">
-                  {CLINIC_DATA.holidayPolicy.summary}
-                </p>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {CLINIC_DATA.holidayPolicy.detail}
-                </p>
+              <div className="space-y-6">
+                <div className="p-6 rounded-2xl bg-[#FAFAF8] border border-slate-100">
+                  <h3 className="font-bold text-lg mb-4" style={{ color: '#4A3728' }}>🅿️ 이룸이비인후과 내원 고객 주차 안내</h3>
+                  <ol className="space-y-3 text-sm text-slate-700 leading-relaxed">
+                    <li className="flex items-start gap-3">
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-black text-white shrink-0 mt-0.5" style={{ background: '#E11D74' }}>1</span>
+                      <span><strong className="text-slate-900">센타플라자 건물 내 지하 1~3층 주차장</strong>을 우선 이용하실 수 있습니다. (이룸이비인후과: 센타플라자 6층)</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-black text-white shrink-0 mt-0.5" style={{ background: '#DC2626' }}>2</span>
+                      <span>건물 내 주차장 만차 시 <strong className="text-slate-900">노상 주차장</strong>(센타플라자·진접 롯데시네마·파리바게뜨·진접 우체국 뒤편)을 이용하실 수 있습니다.</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-black text-white shrink-0 mt-0.5" style={{ background: '#0284C7' }}>3</span>
+                      <span>또는 인근 <strong className="text-slate-900">랜드타워 주차장</strong>(진접 우체국·새마을금고 뒤편)을 이용해 주세요.</span>
+                    </li>
+                  </ol>
+                </div>
+
+                <div className="p-6 rounded-2xl bg-[#FAFAF8] border border-slate-100">
+                  <h3 className="font-bold text-lg mb-3" style={{ color: '#4A3728' }}>📅 진료시간 · 공휴일 휴진 안내</h3>
+                  <ul className="space-y-1.5 text-sm text-slate-600 mb-3">
+                    <li><strong className="text-slate-800">월·목 (야간진료):</strong> 09:00 ~ 19:40 (휴게 13:00~14:00 / 접수 19:30 마감)</li>
+                    <li><strong className="text-slate-800">화·수·금:</strong> 09:00 ~ 18:40 (휴게 13:00~14:00 / 접수 18:30 마감)</li>
+                    <li><strong className="text-slate-800">토요일:</strong> 09:00 ~ 14:00 (휴게시간 없음 / 접수 13:50 마감)</li>
+                  </ul>
+                  <p className="text-sm font-bold text-red-600 mb-1.5">
+                    {CLINIC_DATA.holidayPolicy.summary}
+                  </p>
+                  <p className="text-xs text-slate-500 leading-relaxed">
+                    {CLINIC_DATA.holidayPolicy.detail}
+                  </p>
+                </div>
               </div>
             </div>
           </div>

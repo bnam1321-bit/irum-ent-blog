@@ -77,9 +77,9 @@ export const CLINIC_DATA = {
         detail: '일요일 및 법정 공휴일은 정기 휴진합니다. 내원 전 전화(031-571-5075)로 진료 일정을 확인하실 수 있습니다.',
     },
     parking: {
-        primary: '센타플라자 건물 내 지하 주차장 이용 가능 (진료 시 1시간 무료 주차 등록)',
-        overflow: '건물 주차장 만차 시 인근 랜드타워 주차장(진접 우체국 뒷편) 또는 남양주시 공영 노상 주차장 이용 가능',
-        summary: '센타플라자 지하 주차장 1시간 무료 등록 (만차 시 인근 랜드타워·공영 주차장 이용 가능)',
+        primary: '① 센타플라자 건물 내 지하 1~3층 주차장 이용',
+        overflow: '건물 내 지하 1~3층 주차장 만차 시 ② 노상 주차장(센타플라자·진접 롯데시네마·진접 우체국 뒤편) 또는 ③ 랜드타워 주차장 이용',
+        summary: '센타플라자 지하 1~3층 주차장 (만차 시 인근 노상 주차장 · 랜드타워 주차장 이용)',
     },
     physicians: [
         {
@@ -213,7 +213,7 @@ export function buildMedicalClinicSchema() {
         name: CLINIC_DATA.name,
         alternateName: CLINIC_DATA.shortName,
         description:
-            '경기도 남양주시 진접읍에 위치한 이비인후과 전문의(한동열 대표원장)·소아청소년과 전문의(서정민 원장) 협진 의료기관. 수면다원검사(Sonata Wireless 65채널)·양압기(Prisma Smart Max), 어지럼증·이명(SBT-390·VNG), 자율신경 기능검사(AFT-800), 비염·축농증 내시경 수술(OSSEOUNO Shaver) 클리닉 운영. 건물 내 지하주차장 1시간 무료 주차, 일요일·공휴일 정기휴진.',
+            '경기도 남양주시 진접읍에 위치한 이비인후과 전문의(한동열 대표원장)·소아청소년과 전문의(서정민 원장) 협진 의료기관. 수면다원검사(Sonata Wireless 65채널)·양압기(Prisma Smart Max), 어지럼증·이명(SBT-390·VNG), 자율신경 기능검사(AFT-800), 비염·축농증 내시경 수술(OSSEOUNO Shaver) 클리닉 운영. 센타플라자 지하 1~3층 주차장(만차 시 노상 주차장·랜드타워 주차장 이용), 일요일·공휴일 정기휴진.',
         url: SITE_URL,
         telephone: CLINIC_DATA.telephone,
         address: {
@@ -236,7 +236,7 @@ export function buildMedicalClinicSchema() {
         amenityFeature: [
             {
                 '@type': 'LocationFeatureSpecification',
-                name: '건물 내 지하 주차장 (진료 시 1시간 무료 주차 등록)',
+                name: '센타플라자 건물 내 지하 1~3층 주차장 (만차 시 노상 주차장 · 랜드타워 주차장 이용)',
                 value: true,
             },
             {
