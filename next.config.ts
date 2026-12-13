@@ -158,13 +158,6 @@ const nextConfig: NextConfig = {
     });
 
     return [
-      // Canonical domain enforcement: www.erooment.co.kr -> erooment.co.kr
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.erooment.co.kr" }],
-        destination: "https://erooment.co.kr/:path*",
-        permanent: true,
-      },
       ...slugRules,
     ];
   },
