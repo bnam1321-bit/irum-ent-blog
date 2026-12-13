@@ -19,7 +19,7 @@ export default function Footer() {
                             />
                         </Link>
                         <p className="text-slate-700 font-semibold mb-2 leading-relaxed">
-                            이비인후과 전문의(한동열 대표원장) · 소아청소년과 전문의(서정민 원장) 협진
+                            이비인후과 대표원장(한동열) · 소아청소년과 대표원장(서정민) 협진
                         </p>
                         <p className="text-slate-500 mb-6 text-sm leading-relaxed">
                             남양주 진접읍 주민 여러분의 귀·코·목 건강 주치의.<br />
@@ -105,7 +105,8 @@ export default function Footer() {
                     </div>
                 </div>
 
-                <div className="border-t border-slate-200 pt-8 text-center text-xs text-slate-400">
+                <div className="border-t border-slate-200 pt-8 text-center text-xs text-slate-400 space-y-1">
+                    <p>대표자: {CLINIC_DATA.representative} | 사업자등록번호: {CLINIC_DATA.businessNumber} | 전화: {CLINIC_DATA.telephone}</p>
                     <p>&copy; {new Date().getFullYear()} {CLINIC_DATA.name}. All rights reserved.</p>
                 </div>
             </div>

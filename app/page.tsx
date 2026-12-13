@@ -101,7 +101,7 @@ export default function Home() {
               >
                 <span className="text-3xl">👶</span>
                 <span className="text-xs font-bold text-white/95">
-                  서정민 원장<br />소아청소년과 전문의
+                  서정민 대표원장<br />소아청소년과 전문의
                 </span>
               </Link>
             </div>
