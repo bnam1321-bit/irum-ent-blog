@@ -147,49 +147,6 @@ export const CLINIC_DATA = {
             ],
         },
     ],
-    advisors: [
-        {
-            id: 'dr-han-seungyeol',
-            name: '한승열',
-            title: '성형외과 자문의',
-            specialty: '성형외과 전문의 · 의학박사',
-            schemaSpecialty: 'PlasticSurgery',
-            credentials: [
-                '성형외과 전문의, 의학박사',
-                '전) 강남원진성형외과 원장',
-                '전) 타이완 장궁병원 양악센터 교수',
-                '세계인명사전 2곳 4년 연속 등재',
-                '대한성형외과학회 · 대한미용성형외과학회 정회원',
-                '미국성형외과학회 국제회원',
-            ],
-        },
-        {
-            id: 'dr-cha-dongguk',
-            name: '차동국',
-            title: '마취통증의학과 자문의',
-            specialty: '마취통증의학과 전문의 · 의학석사',
-            schemaSpecialty: 'Anesthesia',
-            credentials: [
-                '마취통증의학과 전문의, 의학석사',
-                '한양대학교 서울병원 마취통증의학과 전공의 수료',
-                '대한통증학회 TPI 교육과정 이수',
-                '현) 이룸이비인후과 협진 자문의',
-                '대한마취통증의학회 · 대한통증학회 정회원',
-            ],
-        },
-    ],
-    clinicalStaff: [
-        {
-            role: '청능사',
-            description: '정밀 청력평가 및 맞춤형 보청기 적합·관리 전담',
-            members: ['김수정', '하경진', '김정은'],
-        },
-        {
-            role: '임상병리사',
-            description: '수면다원검사·어지럼증·자율신경·임상 정밀검사 전담',
-            members: ['이다은', '서유진'],
-        },
-    ],
 } as const;
 
 export const CLUSTERS: Record<ClusterKey, ClusterDefinition> = {
@@ -223,7 +180,7 @@ export const CLUSTERS: Record<ClusterKey, ClusterDefinition> = {
         equipment: [
             '발란싱 캣 (SBT-390) 동적체평형검사 및 바이오피드백 전정재활훈련기',
             '비디오 안진검사기 (VNG) 정밀 전정기능 분석 장비',
-            '청능사 3인 상주 정밀 청력검사 및 맞춤형 보청기 클리닉',
+            '정밀 청력검사 및 맞춤형 보청기 클리닉',
         ],
         serviceAnchor: '/services#dizziness-clinic',
         keywords: ['남양주 어지럼증 검사', '진접 이석증 치료', 'VNG 비디오안진검사', 'SBT-390 동적체평형검사', '돌발성 난청 이명'],
@@ -256,7 +213,7 @@ export const CLUSTERS: Record<ClusterKey, ClusterDefinition> = {
         description: '남양주 진접 이룸이비인후과의원 코·부비동 수술 클리닉의 만성 비염, 축농증(부비동염), 비중격만곡증, 비용종(물혹), OSSEOUNO Shaver 수술 칼럼 모음입니다.',
         equipment: [
             'OSSEOUNO Shaver System (내시경 부비동 미세절삭기)',
-            '국소마취 기반 당일 코·부비동 수술 시스템 (마취통증의학과·성형외과 자문의 협진)',
+            '국소마취 기반 당일 코·부비동 수술 시스템',
         ],
         serviceAnchor: '/services#surgery-clinic',
         keywords: ['남양주 비염수술', '진접 축농증 수술', '비중격만곡증 수술', '비용종 물혹 제거', 'OSSEOUNO Shaver'],
@@ -288,7 +245,7 @@ export function buildMedicalClinicSchema() {
         name: CLINIC_DATA.name,
         alternateName: CLINIC_DATA.shortName,
         description:
-            '경기도 남양주시 진접읍에 위치한 이비인후과 대표원장(한동열, 의학박사)·소아청소년과 대표원장(서정민) 협진 및 성형외과·마취통증의학과 자문의, 청능사 3인·임상병리사 2인이 함께하는 전문 의료기관. 수면다원검사(Sonata Wireless 65채널)·양압기(Prisma Smart Max), 어지럼증·이명(SBT-390·VNG), 자율신경 기능검사(AFT-800), 비염·축농증 내시경 수술(OSSEOUNO Shaver) 클리닉 운영. 센타플라자 지하 1~3층 주차장(만차 시 노상 주차장·랜드타워 주차장 이용), 일요일·공휴일 정기휴진.',
+            '경기도 남양주시 진접읍에 위치한 이비인후과 대표원장(한동열, 의학박사)·소아청소년과 대표원장(서정민) 협진 의료기관. 수면다원검사(Sonata Wireless 65채널)·양압기(Prisma Smart Max), 어지럼증·이명(SBT-390·VNG), 자율신경 기능검사(AFT-800), 비염·축농증 내시경 수술(OSSEOUNO Shaver) 클리닉 운영. 센타플라자 지하 1~3층 주차장(만차 시 노상 주차장·랜드타워 주차장 이용), 일요일·공휴일 정기휴진.',
         url: SITE_URL,
         telephone: CLINIC_DATA.telephone,
         address: {
@@ -316,7 +273,7 @@ export function buildMedicalClinicSchema() {
             },
             {
                 '@type': 'LocationFeatureSpecification',
-                name: '이비인후과 · 소아청소년과 전문의 협진 및 청능사 3인 · 임상병리사 2인 상주',
+                name: '이비인후과 · 소아청소년과 전문의 협진',
                 value: true,
             },
         ],
@@ -326,27 +283,16 @@ export function buildMedicalClinicSchema() {
             opens: h.opens,
             closes: h.closes,
         })),
-        employee: [
-            ...CLINIC_DATA.physicians.map((doc) => ({
-                '@type': 'Physician',
-                '@id': `${SITE_URL}/#${doc.id}`,
-                name: `${doc.name} ${doc.title}`,
-                jobTitle: doc.specialty,
-                medicalSpecialty: doc.schemaSpecialty,
-                image: `${SITE_URL}${doc.image}`,
-                description: doc.summary,
-                worksFor: { '@id': `${SITE_URL}/#clinic` },
-            })),
-            ...CLINIC_DATA.advisors.map((adv) => ({
-                '@type': 'Physician',
-                '@id': `${SITE_URL}/#${adv.id}`,
-                name: `${adv.name} ${adv.title}`,
-                jobTitle: adv.specialty,
-                medicalSpecialty: adv.schemaSpecialty,
-                description: adv.credentials.join(', '),
-                worksFor: { '@id': `${SITE_URL}/#clinic` },
-            })),
-        ],
+        employee: CLINIC_DATA.physicians.map((doc) => ({
+            '@type': 'Physician',
+            '@id': `${SITE_URL}/#${doc.id}`,
+            name: `${doc.name} ${doc.title}`,
+            jobTitle: doc.specialty,
+            medicalSpecialty: doc.schemaSpecialty,
+            image: `${SITE_URL}${doc.image}`,
+            description: doc.summary,
+            worksFor: { '@id': `${SITE_URL}/#clinic` },
+        })),
         availableService: [
             {
                 '@type': 'MedicalTest',
@@ -358,7 +304,7 @@ export function buildMedicalClinicSchema() {
                 '@type': 'MedicalTest',
                 name: '어지럼증·이명·전정기능 정밀검사 (SBT-390 동적체평형검사 및 VNG 비디오안진검사)',
                 description:
-                    '이석증, 메니에르병, 전정신경염, 돌발성 난청 감별 진단, 바이오피드백 맞춤 전정재활훈련 및 청능사 3인 보청기 관리',
+                    '이석증, 메니에르병, 전정신경염, 돌발성 난청 감별 진단 및 바이오피드백 맞춤 전정재활훈련',
             },
             {
                 '@type': 'MedicalTest',

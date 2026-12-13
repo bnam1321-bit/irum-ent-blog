@@ -7,17 +7,12 @@ export const dynamic = 'force-static';
 export async function GET() {
     const posts = getAllPosts();
 
-    const doctorsMd = [
-        ...CLINIC_DATA.physicians.map(
+    const doctorsMd = CLINIC_DATA.physicians
+        .map(
             (doc) =>
                 `### ${doc.name} ${doc.title} (${doc.specialty})\n${doc.credentials.map((c) => `- ${c}`).join('\n')}\n- **주요 학회활동**: ${doc.societies.join(' / ')}`
-        ),
-        ...CLINIC_DATA.advisors.map(
-            (adv) =>
-                `### ${adv.name} ${adv.title} (${adv.specialty})\n${adv.credentials.map((c) => `- ${c}`).join('\n')}`
-        ),
-        `### 전문 검사 인력\n${CLINIC_DATA.clinicalStaff.map((s) => `- **${s.role} (${s.members.length}인)**: ${s.members.join(', ')} — ${s.description}`).join('\n')}`,
-    ].join('\n\n');
+        )
+        .join('\n\n');
 
     const clusterSectionsMd = PRIMARY_CLUSTER_KEYS.map((key) => {
         const cluster = CLUSTERS[key];

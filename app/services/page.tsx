@@ -56,7 +56,7 @@ const servicesJsonLd = {
           name: '이룸이비인후과의원의 의료진과 협진 시스템은 어떻게 되나요?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '이비인후과 대표원장 한동열 원장(이비인후과 전문의·의학박사, 고려대의료원 임상강사·외래교수, 미국 UC Davis·UCSF 연수)과 소아청소년과 대표원장 서정민 원장(소아청소년과 전문의, 삼성서울병원 소아호흡기 알레르기분과 임상강사, 성균관대 의대 외래교수)이 협진하며, 성형외과 자문의(한승열 의학박사), 마취통증의학과 자문의(차동국 전문의), 청능사 3인(김수정·하경진·김정은), 임상병리사 2인(이다은·서유진)이 함께 정밀 진료와 검사를 담당합니다.',
+            text: '이비인후과 대표원장 한동열 원장(이비인후과 전문의·의학박사, 고려대의료원 임상강사·외래교수, 미국 UC Davis·UCSF 연수)과 소아청소년과 대표원장 서정민 원장(소아청소년과 전문의, 삼성서울병원 소아호흡기 알레르기분과 임상강사, 성균관대 의대 외래교수)이 함께 진료하는 원스톱 협진 시스템을 운영합니다.',
           },
         },
         {
@@ -137,7 +137,7 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8 mb-8">
+            <div className="grid md:grid-cols-2 gap-8">
               {CLINIC_DATA.physicians.map((doc, idx) => (
                 <div
                   key={doc.id}
@@ -194,57 +194,6 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* 협진 자문의 */}
-            <div className="mb-8">
-              <h3 className="text-lg font-black mb-4 text-center" style={{ color: '#4A3728' }}>
-                분야별 협진 자문의
-              </h3>
-              <div className="grid md:grid-cols-2 gap-6">
-                {CLINIC_DATA.advisors.map((adv) => (
-                  <div key={adv.id} className="p-6 rounded-2xl bg-[#FAFAF8] border border-slate-200">
-                    <div className="flex items-center justify-between mb-3">
-                      <div>
-                        <span className="text-xs font-bold text-teal-700 block mb-0.5">{adv.title}</span>
-                        <h4 className="text-lg font-black text-slate-900">{adv.name} 자문의</h4>
-                      </div>
-                      <span className="text-xs font-semibold px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600">
-                        {adv.specialty}
-                      </span>
-                    </div>
-                    <ul className="space-y-1.5 text-xs text-slate-600">
-                      {adv.credentials.map((c) => (
-                        <li key={c} className="flex items-start gap-2">
-                          <span className="text-teal-600 font-bold">•</span>
-                          <span>{c}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 전문 검사 인력 (청능사 · 임상병리사) */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              {CLINIC_DATA.clinicalStaff.map((staff) => (
-                <div key={staff.role} className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="font-bold text-slate-900 text-sm mb-0.5">
-                      전문 {staff.role} ({staff.members.length}인)
-                    </p>
-                    <p className="text-xs text-slate-500">{staff.description}</p>
-                  </div>
-                  <div className="flex flex-wrap justify-end gap-1.5 shrink-0">
-                    {staff.members.map((name) => (
-                      <span key={name} className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-xs font-bold text-slate-700">
-                        {name}
-                      </span>
-                    ))}
                   </div>
                 </div>
               ))}
